@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+file ./presets/x86_64.Brewfile
+
 brew "ffmpeg"
 
 cask "adobe-digital-editions"
@@ -27,19 +29,6 @@ mas "WireGuard", id: 1451685025
 
 # Moved to mise (see mise/config.plato.toml) to get prebuilt binaries instead
 # of from-source builds now that Homebrew has dropped Intel-macOS bottles
-# past Sonoma.
-exclude brew "direnv"
-exclude brew "dust"
-exclude brew "fd"
-exclude brew "fzf"
-exclude brew "gh"
+# past Sonoma. The tools shared with mjolnir are in presets/x86_64.Brewfile.
 exclude brew "pipx"
-exclude brew "shfmt"
-exclude brew "tmux"
 exclude brew "tpack"
-
-# broot's mise backend (github:canop/broot) only bundles an aarch64-apple-darwin
-# binary in its release zip despite shipping a separate x86_64-apple-darwin
-# tarball upstream, so it doesn't work via mise on this Intel host. Not
-# important enough to keep on Homebrew just for this.
-exclude brew "broot"

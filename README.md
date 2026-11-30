@@ -34,6 +34,11 @@ export HOSTNAME="<PICK SOMETHING>"
 
 1. `git clone git@github.com:gtback/dotfiles.git`
 
+1. On hosts whose Brewfile excludes `mise` (plato, mjolnir), install it with the
+   [official installer](https://mise.jdx.dev/installing-mise.html#mise-run):
+   `curl -fsSL https://mise.run | sh`. It installs `~/.local/bin/mise` and updates
+   with `mise self-update`. Other hosts get `mise` from Homebrew.
+
 1. `./dotfiles/install.sh`
 
 1. Install latest Homebrew from [`.pkg` installer](https://github.com/Homebrew/brew/releases/).

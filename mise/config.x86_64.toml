@@ -1,0 +1,14 @@
+# Tools for Intel Macs (plato, mjolnir), loaded via MISE_ENV (see zsh/.zshrc).
+# Moved here from Homebrew to avoid from-source builds (Homebrew has dropped
+# Intel-macOS bottles past Sonoma). Corresponding `exclude brew` lines are in
+# brewfile/presets/x86_64.Brewfile.
+
+[tools]
+delta = "0.18.2" # last release with an x86_64-apple-darwin binary
+direnv = "latest"
+dust = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+shfmt = "latest"
+tmux = "latest"

@@ -109,11 +109,19 @@ symlink vim
 
 # VSCode's `mise.binPath` points at ~/.local/bin/mise, since GUI-launched VSCode
 # doesn't have the shell's PATH and the Homebrew prefix differs between Intel and
-# Apple Silicon.
-if mise_bin="$(command -v mise)"; then
-    mkdir -p "$HOME/.local/bin"
-    ln -sfn "$mise_bin" "$HOME/.local/bin/mise"
-    green "'$HOME/.local/bin/mise' -> '$mise_bin'"
+# Apple Silicon. Hosts that install mise with the official installer already have
+# a real binary there, which must not be replaced with a symlink.
+local_mise="$HOME/.local/bin/mise"
+if [ -e "$local_mise" ] && [ ! -L "$local_mise" ]; then
+    green "'$local_mise' is a standalone binary; leaving it alone"
+elif mise_bin="$(command -v mise)"; then
+    if [ "$mise_bin" = "$local_mise" ]; then
+        green "'$local_mise' is already the mise on PATH"
+    else
+        mkdir -p "$HOME/.local/bin"
+        ln -sfn "$mise_bin" "$local_mise"
+        green "'$local_mise' -> '$mise_bin'"
+    fi
 else
     yellow "mise not found; skipping ~/.local/bin/mise symlink"
 fi

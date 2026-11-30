@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+file ./presets/x86_64.Brewfile
+
 # Excluded from the shared Brewfile: not wanted or not usable on this host
 # (still wanted on plato/seneca, so don't comment these out of the base file).
 
