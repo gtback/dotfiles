@@ -9,6 +9,9 @@ repos:
   rev: v0.24.1
   hooks:
     - id: markdownlint-cli2
+      # Without this, nodeenv picks the newest release, which fails to
+      # install when that is an alpha.
+      language_version: lts
 - repo: https://github.com/jumanjihouse/pre-commit-hooks
   rev: 3.0.0
   hooks:
