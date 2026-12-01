@@ -18,6 +18,8 @@ even when resuming interrupted work.
 
 @~/.config/agents/git.md
 
+@~/.config/agents/markdown.md
+
 ## Infrastructure access
 
 Never run commands that touch infrastructure unless I explicitly tell you to in
