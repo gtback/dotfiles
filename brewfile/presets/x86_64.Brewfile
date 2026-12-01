@@ -16,12 +16,15 @@ exclude brew "mise"
 # Moved to mise (see mise/config.x86_64.toml) to get prebuilt binaries instead
 # of from-source builds now that Homebrew has dropped Intel-macOS bottles
 # past Sonoma.
+exclude brew "bat"
 exclude brew "direnv"
 exclude brew "dust"
 exclude brew "fd"
 exclude brew "fzf"
 exclude brew "gh"
+exclude brew "ripgrep"
 exclude brew "shfmt"
+exclude brew "starship"
 exclude brew "tmux"
 
 # broot's mise backend (github:canop/broot) only bundles an aarch64-apple-darwin
