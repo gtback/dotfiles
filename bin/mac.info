@@ -1,0 +1,127 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
+# macOS only. Print slow-changing facts about this Mac (hardware, OS,
+# package-manager setup) as Markdown, for comparing hosts. Read-only.
+#
+#   mac.info            Detail sections (tables) for a per-host page
+#   mac.info --header   Header and delimiter rows of the summary table
+#   mac.info --row      This host's row of the summary table
+#
+# Includes the serial number, so keep the output out of public repos. Leaves
+# out network addresses and anything that changes day to day (uptime, free
+# space, versions of installed packages).
+
+set -uo pipefail
+
+if [ "$(uname -s)" != "Darwin" ]; then
+    echo "mac.info: macOS only" >&2
+    exit 1
+fi
+
+## Don't update Homebrew as a side effect of asking it questions
+export HOMEBREW_NO_AUTO_UPDATE=1
+
+hardware="$(system_profiler SPHardwareDataType 2>/dev/null)"
+
+# Look up a field in the system_profiler output, e.g. `hw "Model Name"`.
+hw() {
+    echo "$hardware" | awk -F': ' -v key="$1" '
+        { gsub(/^[ \t]+/, "", $1) }
+        $1 == key { print $2; exit }'
+}
+
+# Start a two-column table under a section heading.
+table() {
+    printf '\n## %s\n\n| Setting | Value |\n| --- | --- |\n' "$1"
+}
+
+# Print one table row, escaping pipes and substituting n/a for empty values.
+kv() {
+    local value="${2:-n/a}"
+    printf '| %s | %s |\n' "$1" "${value//|/\\|}"
+}
+
+pm() {
+    pmset -g | awk -v key="$1" '$1 == key { print $2; exit }'
+}
+
+host="$(hostname -s)"
+model="$(hw "Model Name")"
+model_id="$(hw "Model Identifier")"
+chip="$(hw "Chip")"
+if [ -z "$chip" ]; then
+    chip="$(hw "Processor Name") $(hw "Processor Speed")"
+fi
+ram="$(($(sysctl -n hw.memsize) / 1073741824)) GB"
+disk="$(df -h / | awk 'NR == 2 { print $2 }')"
+macos="$(sw_vers -productVersion)"
+
+case "${1:-}" in
+--header)
+    echo "| Host | Model | Chip | RAM | Disk | macOS |"
+    echo "| --- | --- | --- | --- | --- | --- |"
+    exit 0
+    ;;
+--row)
+    echo "| $host | $model ($model_id) | $chip | $ram | $disk | $macos |"
+    exit 0
+    ;;
+"") ;;
+*)
+    echo "usage: mac.info [--header | --row]" >&2
+    exit 2
+    ;;
+esac
+
+table "Hardware"
+kv "Model" "$model"
+kv "Model identifier" "$model_id"
+kv "Chip" "$chip"
+kv "Cores" "$(hw "Total Number of Cores")"
+kv "RAM" "$ram"
+kv "Disk (total)" "$disk"
+kv "Architecture" "$(uname -m)"
+kv "Serial number" "$(hw "Serial Number (system)")"
+
+table "macOS"
+kv "Version" "$macos ($(sw_vers -buildVersion))"
+
+table "Power"
+kv "Power Nap" "$(pm powernap)"
+kv "Hibernate mode" "$(pm hibernatemode)"
+kv "Standby delay (low battery)" "$(pm standbydelaylow)"
+kv "Standby delay (high battery)" "$(pm standbydelayhigh)"
+
+table "Developer tools"
+kv "Path" "\`$(xcode-select -p 2>/dev/null)\`"
+if [ -d /Applications/Xcode.app ]; then
+    kv "Xcode.app" "installed"
+else
+    kv "Xcode.app" "not installed"
+fi
+
+table "Homebrew"
+if command -v brew >/dev/null; then
+    kv "Prefix" "\`$(brew --prefix)\`"
+    kv "Rosetta 2" "$(brew config | awk -F': ' '/^Rosetta 2/ { print $2 }')"
+    kv "Attestation verification" "${HOMEBREW_VERIFY_ATTESTATIONS:+on}"
+    kv "Pinned formulae" "$(brew list --pinned | paste -sd ' ' -)"
+else
+    kv "Installed" "no"
+fi
+
+table "mise"
+if mise_bin="$(command -v mise)"; then
+    kv "Binary" "\`$mise_bin\`"
+    if [ -L "$mise_bin" ]; then
+        kv "Install method" "symlink to \`$(readlink "$mise_bin")\`"
+    else
+        kv "Install method" "standalone binary"
+    fi
+    kv "MISE_ENV" "\`${MISE_ENV:-unset}\`"
+else
+    kv "Installed" "no"
+fi
