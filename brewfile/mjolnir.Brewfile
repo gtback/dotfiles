@@ -37,9 +37,6 @@ exclude mas "Fantastical"
 exclude mas "Todoist"
 exclude mas "Velja"
 
-# Other Homebrew packages
-brew "bitwarden-cli"
-
 # Other Cask applications
 cask "dropbox"
 cask "netnewswire"

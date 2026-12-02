@@ -1,0 +1,5 @@
+# Tools only wanted on mjolnir. bitwarden-cli moved here from Homebrew, whose
+# formula would build from source with rust and llvm on this Intel host.
+
+[tools]
+bitwarden = "latest"
