@@ -26,9 +26,3 @@ mas "Brother iPrint&Scan", id: 1193539993
 mas "Cardhop", id: 1290358394
 mas "Okta Verify", id: 490179405
 mas "WireGuard", id: 1451685025
-
-# Moved to mise (see mise/config.plato.toml) to get prebuilt binaries instead
-# of from-source builds now that Homebrew has dropped Intel-macOS bottles
-# past Sonoma. The tools shared with mjolnir are in presets/x86_64.Brewfile.
-exclude brew "pipx"
-exclude brew "tpack"

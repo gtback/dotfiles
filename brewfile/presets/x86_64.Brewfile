@@ -22,9 +22,11 @@ exclude brew "dust"
 exclude brew "fd"
 exclude brew "fzf"
 exclude brew "gh"
+exclude brew "pipx"
 exclude brew "ripgrep"
 exclude brew "shfmt"
 exclude brew "starship"
+exclude brew "tpack"
 exclude brew "tmux"
 
 # broot's mise backend (github:canop/broot) only bundles an aarch64-apple-darwin
