@@ -191,6 +191,11 @@ symlink macos/com.local.KeyRemapping.plist "$launch_agents/com.local.KeyRemappin
 if [ "$(arch)" == "arm64" ]; then
     export LOCAL_HIERARCHY="/opt/homebrew"
 fi
-symlink languagetool/server.properties "${LOCAL_HIERARCHY}/etc/languagetool/server.properties"
+languagetool_etc="${LOCAL_HIERARCHY}/etc/languagetool"
+if [ -d "$languagetool_etc" ]; then
+    symlink languagetool/server.properties "$languagetool_etc/server.properties"
+else
+    yellow "languagetool not installed; skipping server.properties symlink"
+fi
 
 popd >/dev/null
