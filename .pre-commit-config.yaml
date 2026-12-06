@@ -30,6 +30,16 @@ repos:
       args: ['-i', '4', '-bn']
 - repo: local
   hooks:
+    - id: shell-strict-mode
+      name: shell strict mode
+      description: >-
+        Executable shell scripts must start with `set -euo pipefail` and
+        `IFS=$'\n\t'` on adjacent lines. Sourced files (not executable) are
+        exempt, since strict mode would leak into the interactive shell.
+      language: pygrep
+      entry: '^set -(?=[a-z]*e)(?=[a-z]*u)[a-z]*o pipefail\nIFS=\$''\\n\\t''$'
+      args: [--multiline, --negate]
+      types: [shell, executable]
     - id: pkgs-tests
       name: lib/pkgs unit tests
       entry: python3 -m unittest discover -s lib -t lib

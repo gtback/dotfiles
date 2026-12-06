@@ -21,6 +21,8 @@ comma-separated; use `global` or `all` only for genuinely tree-wide changes.
 These run automatically on every commit — write code that passes them:
 
 - `shellcheck` — all shell scripts
+- `shell-strict-mode` — executable shell scripts must start with
+  `set -euo pipefail` and `IFS=$'\n\t'` (see [Strict mode](#strict-mode))
 - `shfmt -i 4 -bn` — 4-space indent; binary operators (`|`, `&&`, `||`) begin
   continuation lines
 - `black` — Python files
@@ -53,8 +55,8 @@ Shared Python lives in `lib/`, currently the `pkgs` package behind
 2. Composable library primitives sourced and called by `bin/` scripts
 
 **Scripts in `bin/`** — everything else: self-contained operations that don't
-modify shell state, always get `set -euo pipefail`, and benefit from being
-runnable standalone.
+modify shell state, always get [strict mode](#strict-mode), and benefit from
+being runnable standalone.
 
 ### `sh/` loading
 
@@ -80,6 +82,7 @@ verb.
 # Example: script-name foo
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/topic.sh
 source "${XDG_CONFIG_HOME}/sh/topic.sh"
@@ -88,6 +91,37 @@ source "${XDG_CONFIG_HOME}/sh/topic.sh"
 Scripts that use top-level variables from a sourced file need
 `# shellcheck disable=SC2154` (shellcheck resolves functions from sourced files
 but not always top-level variable assignments).
+
+### Strict mode
+
+Every executable shell script starts with the
+[unofficial bash strict mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/):
+
+```bash
+set -euo pipefail
+IFS=$'\n\t'
+```
+
+The `shell-strict-mode` pre-commit hook enforces this on every file with the
+executable bit and a shell shebang. Files that are sourced (`sh/*`, `_bashrc`,
+`virtualenvwrapper/post*`) are not executable and must **not** set it, since
+`set -e` and `IFS` would leak into the interactive shell.
+
+Consequences to write for:
+
+- `IFS` no longer includes a space, so unquoted `$var` and `for x in $(cmd)`
+  split on newlines and tabs only. Quote expansions as usual; this fixes
+  filenames with spaces rather than breaking them.
+- To split on spaces, set `IFS` for just that command: `IFS=' ' read -r -a
+  arr <<<"$str"`. To join with spaces, build the string with `printf -v` or
+  `local IFS=' '`; `"$*"` joins with a newline now.
+- When parsing `git for-each-ref` or similar output with `read`, separate the
+  fields with a tab (`%09`), and put fields that can be empty last. Tab is
+  IFS whitespace, so consecutive tabs collapse.
+- `cmd && other` as the last command of a function (or script) returns 1 when
+  `cmd` fails, which `set -e` treats as an error. Use `if`.
+- A `grep` in a pipeline exits 1 on no match; guard with `|| true` where "no
+  match" is fine.
 
 ### Idioms
 
