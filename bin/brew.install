@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
+# Install the Brewfile entries for this host that are missing, without
+# upgrading or cleaning up. `brew bundle install` upgrades outdated entries by
+# default, so pass --no-upgrade; `brew.up` handles upgrades. Extra arguments are
+# passed to `brew bundle install`.
+
+set -euo pipefail
+
+exec brew bundle install --no-upgrade --file <(brew.compile "${XDG_CONFIG_HOME}/brewfile/Brewfile") "$@"
