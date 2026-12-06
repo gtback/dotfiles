@@ -6,10 +6,10 @@
 #zmodload zsh/zprof
 
 for f in "$XDG_CONFIG_HOME"/env/*.sh; do
-  if [ -r "$f" ]; then
-    # shellcheck disable=SC1090
-    source "$f"
-  fi
+    if [ -r "$f" ]; then
+        # shellcheck disable=SC1090
+        source "$f"
+    fi
 done
 unset f
 
@@ -68,40 +68,40 @@ setopt PUSHD_IGNORE_DUPS # Do not store duplicates in the stack.
 setopt PUSHD_SILENT      # Do not print the directory stack after pushd or popd.
 alias d='dirs -v'
 for _index in {1..20}; do
-  # shellcheck disable=SC2139
-  alias "$_index=cd +${_index}"
+    # shellcheck disable=SC2139
+    alias "$_index=cd +${_index}"
 done
 unset _index
 
 source-if-exists() {
-  # shellcheck disable=SC1090
-  [ -s "$1" ] && source "$1"
+    # shellcheck disable=SC1090
+    [ -s "$1" ] && source "$1"
 }
 
 # Load shell aliases and environment variables
 
 for dotfile in sh/aliases sh/exports; do
-  file="${XDG_CONFIG_HOME}/${dotfile}"
-  source-if-exists "${file}"
-  source-if-exists "${file}.${os}"
-  source-if-exists "${file}.$(hostname)"
-  source-if-exists "${file}.local"
+    file="${XDG_CONFIG_HOME}/${dotfile}"
+    source-if-exists "${file}"
+    source-if-exists "${file}.${os}"
+    source-if-exists "${file}.$(hostname)"
+    source-if-exists "${file}.local"
 done
 
 # Use NULL_GLOB (N) to avoid an error if there are no local/* files.
 for file in "${XDG_CONFIG_HOME}"/sh/{,${os}/,local/}*.sh(N); do
-  # shellcheck disable=SC1090
-  source "${file}"
+    # shellcheck disable=SC1090
+    source "${file}"
 done
 
 ####### Configure Utilities #######
 
 ## Mise: https://mise.jdx.dev/
 if command -v mise &>/dev/null; then
-  # Picks up mise/config.$(uname -m).toml and mise/config.$HOSTNAME.toml
-  # alongside the shared mise/config.toml. The host file wins over the arch one.
-  export MISE_ENV="$(uname -m),$(hostname -s)"
-  eval "$(mise activate zsh)"
+    # Picks up mise/config.$(uname -m).toml and mise/config.$HOSTNAME.toml
+    # alongside the shared mise/config.toml. The host file wins over the arch one.
+    export MISE_ENV="$(uname -m),$(hostname -s)"
+    eval "$(mise activate zsh)"
 fi
 
 ## Virtualenvwrapper: https://virtualenvwrapper.readthedocs.io/en/latest/
@@ -112,32 +112,32 @@ source-if-exists "${HOME}/.nix-profile/etc/profile.d/nix.sh"
 
 ## fzf: https://junegunn.github.io/fzf/
 if command -v fzf &>/dev/null; then
-  source <(fzf --zsh)
+    source <(fzf --zsh)
 fi
 
 ## Starship: https://starship.rs/
 if command -v starship &>/dev/null; then
-  eval "$(starship init zsh)"
+    eval "$(starship init zsh)"
 fi
 
 ## zoxide: https://github.com/ajeetdsouza/zoxide
 if command -v zoxide &>/dev/null; then
-  eval "$(zoxide init zsh)"
+    eval "$(zoxide init zsh)"
 fi
 
 ## mcfly: https://github.com/cantino/mcfly
 if command -v mcfly &>/dev/null; then
-  eval "$(mcfly init zsh)"
+    eval "$(mcfly init zsh)"
 fi
 
 ## direnv: https://direnv.net/
 if command -v direnv &>/dev/null; then
-  eval "$(direnv hook zsh)"
+    eval "$(direnv hook zsh)"
 fi
 
 ## snip: run commands in a clean bash and copy a transcript
 if command -v snip &>/dev/null; then
-  eval "$(snip init zsh)"
+    eval "$(snip init zsh)"
 fi
 
 ####### Load Completions #######
@@ -154,12 +154,12 @@ source-if-exists "${XDG_CONFIG_HOME}/zsh/completion.zsh.local"
 source-if-exists "$(brew --prefix)/opt/antidote/share/antidote/antidote.zsh"
 
 if command -v antidote &>/dev/null; then
-  # Store the antidote bundle file (plugin list) in the zsh/ directory in this
-  # directory. Store the compiled static file next to the downloaded plugins.
-  zstyle ':antidote:bundle' file "${ZDOTDIR}/plugins.txt"
-  zstyle ':antidote:static' file "${ANTIDOTE_HOME}/.plugins.zsh"
+    # Store the antidote bundle file (plugin list) in the zsh/ directory in this
+    # directory. Store the compiled static file next to the downloaded plugins.
+    zstyle ':antidote:bundle' file "${ZDOTDIR}/plugins.txt"
+    zstyle ':antidote:static' file "${ANTIDOTE_HOME}/.plugins.zsh"
 
-  antidote load
+    antidote load
 fi
 
 ## Kubeswitch: https://github.com/danielfoehrKn/kubeswitch
@@ -167,9 +167,9 @@ fi
 # generates both an `init` script (to define the `switch` function) and also a
 # completion script for `switcher`
 if command -v switcher &>/dev/null; then
-  source <(switcher init zsh)
-  # Create completions for `switch`
-  source <(switch completion zsh)
+    source <(switcher init zsh)
+    # Create completions for `switch`
+    source <(switch completion zsh)
 fi
 
 # Uncomment to print results of startup profiling

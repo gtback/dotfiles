@@ -4,7 +4,7 @@
 # https://docs.brew.sh/Shell-Completion#configuring-completions-in-zsh
 # This must be done before `compinit` is called
 if type brew &>/dev/null; then
-  FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
+    FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
 fi
 
 autoload -Uz compinit
@@ -22,10 +22,10 @@ complete -o nospace -C "${LOCAL_HIERARCHY:-/usr/local}/bin/vault" vault
 complete -o nospace -C "${MISE_DATA_DIR}/installs/terraform/latest/bin/terraform" terraform
 
 if command -v mise &>/dev/null; then
-  if gcloud_path=$(mise where gcloud 2>/dev/null); then
-    source-if-exists "$gcloud_path/path.zsh.inc"
-    source-if-exists "$gcloud_path/completion.zsh.inc"
-  fi
+    if gcloud_path=$(mise where gcloud 2>/dev/null); then
+        source-if-exists "$gcloud_path/path.zsh.inc"
+        source-if-exists "$gcloud_path/completion.zsh.inc"
+    fi
 fi
 
 source-if-exists "${LOCAL_HIERARCHY:-/usr/local}/etc/bash_completion.d/az"
@@ -42,25 +42,25 @@ source-if-exists "${LOCAL_HIERARCHY:-/usr/local}/etc/bash_completion.d/az"
 # Usage: _cached_completion <cmd> <completion args...>
 # shellcheck disable=SC2154  # `commands` and `functions` are zsh parameters
 _cached_completion() {
-  local cmd=$1
-  shift
-  [[ -n ${commands[$cmd]} ]] || return 0
+    local cmd=$1
+    shift
+    [[ -n ${commands[$cmd]} ]] || return 0
 
-  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions-cache"
-  local script="$dir/$cmd.zsh" stamp="$dir/$cmd.path"
-  local bin=${commands[$cmd]:A}
+    local dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions-cache"
+    local script="$dir/$cmd.zsh" stamp="$dir/$cmd.path"
+    local bin=${commands[$cmd]:A}
 
-  if [[ ! -s $script || ! -f $stamp || $(<"$stamp") != "$bin" ]]; then
-    mkdir -p "$dir" || return 1
-    "$cmd" "$@" >| "$script.tmp" 2>/dev/null && [[ -s $script.tmp ]] \
-      && mv "$script.tmp" "$script" && print -r -- "$bin" >| "$stamp"
-    rm -f "$script.tmp"
-  fi
+    if [[ ! -s $script || ! -f $stamp || $(<"$stamp") != "$bin" ]]; then
+        mkdir -p "$dir" || return 1
+        "$cmd" "$@" >|"$script.tmp" 2>/dev/null && [[ -s $script.tmp ]] \
+            && mv "$script.tmp" "$script" && print -r -- "$bin" >|"$stamp"
+        rm -f "$script.tmp"
+    fi
 
-  # shellcheck disable=SC1090
-  [[ -s $script ]] && source "$script"
-  [[ -n ${functions[_$cmd]} ]] && compdef "_$cmd" "$cmd"
-  return 0
+    # shellcheck disable=SC1090
+    [[ -s $script ]] && source "$script"
+    [[ -n ${functions[_$cmd]} ]] && compdef "_$cmd" "$cmd"
+    return 0
 }
 
 _cached_completion op completion zsh
