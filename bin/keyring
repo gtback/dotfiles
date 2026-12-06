@@ -6,6 +6,9 @@
 # pip >= 25 asks for `--mode=creds --output=json` and expects
 # {"username": ..., "password": ...}; older pip asks for a bare password.
 
+set -euo pipefail
+IFS=$'\n\t'
+
 mode=password
 args=()
 for arg in "$@"; do

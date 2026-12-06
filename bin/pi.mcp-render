@@ -14,6 +14,7 @@
 #   - $PI_CODING_AGENT_DIR set (via env/xdg.sh)
 
 set -euo pipefail
+IFS=$'\n\t'
 
 TEMPLATE="${PI_CODING_AGENT_DIR}/mcp.json.tpl"
 DEST="${PI_CODING_AGENT_DIR}/mcp.json"

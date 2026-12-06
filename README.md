@@ -310,7 +310,7 @@ git config --file ~/.gitconfig.local user.name "Greg Back"
 
 git clone git@github.com:gtback/dotfiles.git
 python dotfiles/setup_env.py
-source dotfiles/setup_vim.sh
+dotfiles/setup_vim.sh
 
 sudo yum -y install zsh
 chsh -s /bin/zsh
@@ -363,7 +363,7 @@ git clone git@github.com:gtback/dotfiles.git
 python dotfiles/setup_env.py
 
 # Vim Setup
-source dotfiles/setup_vim.sh
+dotfiles/setup_vim.sh
 $HOME/.vim/bundle/YouCompleteMe/install.py
 
 # Oh-my-zsh setup
@@ -426,7 +426,7 @@ apt-get install curl git openssh-server python-pip tmux vim vim-gnome zsh
 git clone https://github.com/gtback/dotfiles.git
 cd dotfiles
 python setup_env.py
-source setup_vim.sh
+./setup_vim.sh
 
 cd ~
 ssh-keygen -t rsa

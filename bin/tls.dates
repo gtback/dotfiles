@@ -9,6 +9,7 @@
 #   tls.dates example.com 8443
 
 set -euo pipefail
+IFS=$'\n\t'
 
 host=${1}
 port=${2:-443}

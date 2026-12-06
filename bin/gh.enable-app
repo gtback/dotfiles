@@ -3,6 +3,9 @@
 # SPDX-FileCopyrightText: 2023 Greg Back <git@gregback.net>
 # SPDX-License-Identifier: MIT
 
+set -euo pipefail
+IFS=$'\n\t'
+
 # shellcheck source=../sh/gh.sh
 source "${XDG_CONFIG_HOME}/sh/gh.sh"
 

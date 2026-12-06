@@ -5,12 +5,13 @@
 # Run with `git drb`
 
 set -euo pipefail
+IFS=$'\n\t'
 
 git remote | xargs git remote prune
 
 # Never delete a branch that is checked out in any worktree (including the
 # current one).
-git for-each-ref refs/heads/ "--format=%(refname:short) %(upstream:track) %(worktreepath)" \
+git for-each-ref refs/heads/ "--format=%(refname:short)%09%(upstream:track)%09%(worktreepath)" \
     | while read -r branch track worktree; do
         if [[ "$track" != "[gone]" ]]; then
             continue

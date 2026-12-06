@@ -12,6 +12,7 @@
 # read (and pruned) by claude.resume; see that script for the reopen rule.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 done_file="${XDG_STATE_HOME:-$HOME/.local/state}/claude.resume/done"
 

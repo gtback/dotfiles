@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
+IFS=$'\n\t'
 
 dir=${1:-${HOME}/code}
 

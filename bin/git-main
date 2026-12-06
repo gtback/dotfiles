@@ -9,6 +9,7 @@
 source "${XDG_CONFIG_HOME}/sh/git.sh"
 
 set -euo pipefail
+IFS=$'\n\t'
 
 remote=${GIT_MAIN_REMOTE:-origin}
 

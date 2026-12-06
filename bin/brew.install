@@ -9,5 +9,6 @@
 # passed to `brew bundle install`.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 exec brew bundle install --no-upgrade --file <(brew.compile "${XDG_CONFIG_HOME}/brewfile/Brewfile") "$@"

@@ -10,7 +10,10 @@
 # See also:
 # - https://github.com/kludex/gh-co-author
 
-account=$1
+set -euo pipefail
+IFS=$'\n\t'
+
+account=${1:?usage: git.coauthor <github-user>}
 data=$(curl -s "https://api.github.com/users/$account")
 id=$(echo "$data" | jq .id)
 name=$(echo "$data" | jq --raw-output '.name // .login')

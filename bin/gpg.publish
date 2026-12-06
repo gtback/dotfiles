@@ -1,11 +1,12 @@
-#!/bin/sh
+#!/bin/bash
 
 # SPDX-FileCopyrightText: 2023 Greg Back <git@gregback.net>
 # SPDX-License-Identifier: MIT
 
 # Send the GnuPG public key identified by $KEYID to a bunch of key servers.
 
-set -eu
+set -euo pipefail
+IFS=$'\n\t'
 
 # This server is still up but is slow to respond
 # gpg --keyserver pgp.mit.edu --send-key "${KEYID}"

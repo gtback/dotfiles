@@ -9,6 +9,7 @@
 #   eval $(load-pd-token.sh)
 
 set -euo pipefail
+IFS=$'\n\t'
 
 SECRET_NAME="PagerDuty API Token"
 

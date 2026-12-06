@@ -21,6 +21,7 @@
 # Run twice in a row: the second run is a no-op.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/claude.sh
 source "${XDG_CONFIG_HOME}/sh/claude.sh"

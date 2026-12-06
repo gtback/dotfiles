@@ -6,24 +6,21 @@
 # Update Brew dependencies
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # Skip Homebrew's own confirmation prompts; `confirm` below already asks.
 export HOMEBREW_NO_ASK=1
 
+# Ask a question, then run the rest of the arguments as a command. The default
+# is yes; an answer starting with "n" (case-insensitive) skips this step and
+# moves on to the next. Ctrl-D at the prompt aborts the whole script.
 function confirm() {
-    # Check with user before performing an action. The default is "yes", but if
-    # the user provides a response beginning with "n" (case-insensitive), the
-    # operation will abort.
-    read -r -p "$* [Y/n]: " response
+    local question=$1 response
+    shift
+    read -r -p "${question} [Y/n] " response
     case $response in
-    [Nn]*)
-        echo "Aborted"
-        return 1
-        ;;
-    *)
-        "$@"
-        return 0
-        ;;
+    [Nn]*) echo "Skipped." ;;
+    *) "$@" ;;
     esac
 }
 
@@ -32,9 +29,10 @@ brew update
 printf "=====\nOutdated Brew formulae:\n"
 brew outdated
 
-confirm brew upgrade
+confirm "Upgrade the outdated formulae and casks above?" brew upgrade
 
-confirm brew bundle install --file <(brew.compile "${XDG_CONFIG_HOME}/brewfile/Brewfile")
+confirm "Install and upgrade everything in the compiled Brewfile?" \
+    brew bundle install --file <(brew.compile "${XDG_CONFIG_HOME}/brewfile/Brewfile")
 
 brew cleanup -sn
-confirm brew cleanup
+confirm "Remove the files listed above?" brew cleanup

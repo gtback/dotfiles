@@ -6,6 +6,7 @@
 # Detect formuale, casks, taps, etc. that are in more than one Brewfile
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/brew.sh
 source "${XDG_CONFIG_HOME}/sh/brew.sh"

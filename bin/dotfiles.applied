@@ -10,6 +10,7 @@
 #                                  record rev (default HEAD) of ~/dotfiles
 
 set -euo pipefail
+IFS=$'\n\t'
 
 marker="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/applied"
 

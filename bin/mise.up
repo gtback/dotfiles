@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euxo pipefail
+IFS=$'\n\t'
 
 mise plugins upgrade
 mise upgrade

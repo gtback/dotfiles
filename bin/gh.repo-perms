@@ -3,7 +3,8 @@
 # SPDX-FileCopyrightText: 2022-2023 Greg Back <git@gregback.net>
 # SPDX-License-Identifier: MIT
 
-set -uo pipefail
+set -euo pipefail
+IFS=$'\n\t'
 
 # TODO: allow passing the repo with or without the owner (user/org) prefix and
 # determine it from $GITHUB_ORG or $GITHUB_USER.
@@ -13,7 +14,9 @@ function print-if-any() {
     role=$2
     who=$3
 
-    [[ -n "$who" ]] && printf "== $type Role: $role ==\n%s\n\n" "$who"
+    if [[ -n "$who" ]]; then
+        printf '== %s Role: %s ==\n%s\n\n' "$type" "$role" "$who"
+    fi
 }
 
 function team-permissions() {

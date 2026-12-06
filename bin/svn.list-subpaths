@@ -10,6 +10,7 @@
 # containing one.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 for path in $(fd -Hp "\.svn$" | sd "/.svn" ""); do
     echo "$path"

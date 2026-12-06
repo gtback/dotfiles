@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/darwin/brew.sh
 source "${XDG_CONFIG_HOME}/sh/darwin/brew.sh"

@@ -10,6 +10,7 @@
 # Example: code.diff elastic
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/code.sh
 source "${XDG_CONFIG_HOME}/sh/code.sh"

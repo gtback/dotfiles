@@ -9,6 +9,7 @@
 #   eval $(load-okta-token.sh)
 
 set -euo pipefail
+IFS=$'\n\t'
 
 SECRET_NAME=${1:-"Okta API Token"}
 

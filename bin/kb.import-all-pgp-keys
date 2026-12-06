@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
+IFS=$'\n\t'
 
 for username in $(keybase list-following); do
     printf -- "---\nImporting PGP keys for %s...\n" "${username}"

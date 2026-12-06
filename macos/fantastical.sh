@@ -1,5 +1,8 @@
 #!/bin/bash
 
+set -euo pipefail
+IFS=$'\n\t'
+
 FANTASTICAL_APP="$HOME/Library/Containers/com.flexibits.fantastical2.mac/Data/Library/Preferences/com.flexibits.fantastical2.mac.plist"
 FANTASTICAL_GROUP="$HOME/Library/Group Containers/85C27NK92C.com.flexibits.fantastical2.mac/Library/Preferences/85C27NK92C.com.flexibits.fantastical2.mac.plist"
 

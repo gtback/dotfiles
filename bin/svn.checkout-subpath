@@ -40,6 +40,7 @@
 #     svn.checkout-subpath project2/componentC
 
 set -euo pipefail
+IFS=$'\n\t'
 
 IFS=" " read -r -a svn_args <<<"${SVN_ARGS:-""}"
 svn_base_dir=${SVN_BASE_DIR:-$(pwd)/}

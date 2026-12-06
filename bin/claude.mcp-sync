@@ -22,6 +22,7 @@
 # passed through verbatim and expanded by Claude Code at read time.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/claude.sh
 source "${XDG_CONFIG_HOME}/sh/claude.sh"

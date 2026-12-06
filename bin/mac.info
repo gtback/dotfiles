@@ -14,7 +14,8 @@
 # out network addresses and anything that changes day to day (uptime, free
 # space, versions of installed packages).
 
-set -uo pipefail
+set -euo pipefail
+IFS=$'\n\t'
 
 if [ "$(uname -s)" != "Darwin" ]; then
     echo "mac.info: macOS only" >&2

@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
+IFS=$'\n\t'
 
 installed=$(find "${ANTIDOTE_HOME}" -depth 1 -print0 \
     | xargs -0 basename -a \

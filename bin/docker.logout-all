@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euxo pipefail
+IFS=$'\n\t'
 
 # 1. Loop over all 'auths' entries in ~/.docker/config.json.
 # 2. Replace the entry for Docker Hub with an empty string (`docker logout` uses Docker Hub by default)

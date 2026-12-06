@@ -1,5 +1,8 @@
 #!/bin/bash
 
+set -euo pipefail
+IFS=$'\n\t'
+
 bundleDir="${XDG_DATA_HOME}/vim/bundle"
 
 # Install Vundle

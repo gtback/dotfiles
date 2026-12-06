@@ -31,6 +31,7 @@
 #     hiddenSessionIds in VS Code's state database; skipped without sqlite3).
 
 set -euo pipefail
+IFS=$'\n\t'
 
 projects_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
 done_file="${XDG_STATE_HOME:-$HOME/.local/state}/claude.resume/done"
@@ -199,6 +200,10 @@ while [ $# -gt 0 ]; do
     shift
 done
 
+# Any remaining arguments are the initial fzf query, joined with spaces.
+printf -v query '%s ' "$@"
+query=${query% }
+
 selection_rows="$(rows "$mode" prune)"
 
 if [ -z "$selection_rows" ]; then
@@ -221,7 +226,7 @@ printf -v self_q '%q' "$self"
 selection="$(printf '%s\n' "$selection_rows" \
     | fzf --delimiter=$'\t' --with-nth=1,2,3 --tabstop=2 --exact --no-sort \
         --bind 'ctrl-s:toggle-sort' \
-        --prompt="$([ "$mode" = all ] && echo 'all> ' || echo 'resume> ')" --query="$*" \
+        --prompt="$([ "$mode" = all ] && echo 'all> ' || echo 'resume> ')" --query="$query" \
         --bind "ctrl-l:reload($self_q --_rows all)+change-prompt(all> )" \
         --bind "ctrl-o:reload($self_q --_rows open)+change-prompt(resume> )" \
         --preview='echo {4}; echo {5}' --preview-window=down:2:wrap)" || exit 0

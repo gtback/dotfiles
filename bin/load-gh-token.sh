@@ -13,6 +13,7 @@
 # same (see sh/gh.sh).
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/op.sh
 source "${XDG_CONFIG_HOME}/sh/op.sh"

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 # SPDX-FileCopyrightText: 2012 Richard Hansen (https://stackoverflow.com/users/712605/richard-hansen)
 # SPDX-License-Identifier: CC-BY-SA-3.0
@@ -7,12 +7,16 @@
 
 # Modifications:
 # - formatting with shfmt
+# - bash strict mode; grep is guarded so "nothing to clean" isn't an error
+
+set -euo pipefail
+IFS=$'\n\t'
 
 # make sure this script exits with a non-zero return value if the
 # current directory is not in a svn working directory
 svn info >/dev/null || exit 1
 
-svn status --no-ignore | grep '^[I?]' | cut -c 9- \
+svn status --no-ignore | { grep '^[I?]' || true; } | cut -c 9- \
     |
     # setting IFS to the empty string ensures that any leading or
     # trailing whitespace is not trimmed from the filename

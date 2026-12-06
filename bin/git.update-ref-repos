@@ -8,6 +8,7 @@
 # https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---reference-if-ableltrepositorygt
 
 set -euo pipefail
+IFS=$'\n\t'
 
 fd --glob "*.git" --max-depth 1 ~/.git-references/ \
     --exec printf -- "---------------------\nUpdating reference repo: %s\n" "{.}" \; \

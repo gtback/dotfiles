@@ -25,6 +25,7 @@
 #   GPGVE_DAYS=30 gpg.verify-unexpired
 
 set -euo pipefail
+IFS=$'\n\t'
 
 GPGVE_PYTHON=${GPGVE_PYTHON:-python3}
 GPGVE_EXPIRATION_SCRIPT=${GPGVE_EXPIRATION_SCRIPT:-gpg-expiration.py}

@@ -9,5 +9,6 @@
 #   allvirtualenv freeze.sh
 
 set -euo pipefail
+IFS=$'\n\t'
 FILE="${HOME}/tmp/$(basename "${VIRTUAL_ENV}")-requirements.txt"
 pip freeze >"${FILE}"

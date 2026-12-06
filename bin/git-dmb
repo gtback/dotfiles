@@ -10,6 +10,7 @@
 source "${XDG_CONFIG_HOME}/sh/git.sh"
 
 set -euo pipefail
+IFS=$'\n\t'
 
 remote=${GIT_DMB_REMOTE:-origin}
 
@@ -20,7 +21,7 @@ if [[ -z "$head" ]]; then
 fi
 
 git for-each-ref --merged "remotes/$remote/$head" refs/heads/ \
-    "--format=%(refname:short) %(worktreepath)" \
+    "--format=%(refname:short)%09%(worktreepath)" \
     | while read -r branch worktree; do
         if [[ "$branch" == "$head" || "$branch" == "main" || "$branch" == "master" ]]; then
             continue

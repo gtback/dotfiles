@@ -7,6 +7,7 @@
 #   pipx.freeze >"${XDG_CONFIG_HOME}/pipx/pipx.lock"
 
 set -euo pipefail
+IFS=$'\n\t'
 
 PIPX_HOME=${PIPX_HOME:-$HOME/.local/pipx}
 ls "${PIPX_HOME}/venvs"

@@ -13,6 +13,7 @@
 # images have no valid reference, so they are removed by image ID instead.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # `docker image ls` emits one tab-separated "<id>\t<repository>:<tag>" line per image.
 # awk splits on that tab, so $1 is the ID and $2 is the reference, then:

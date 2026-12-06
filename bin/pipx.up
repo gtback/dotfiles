@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
+IFS=$'\n\t'
 
 PIPX_LOCK_FILE="${XDG_CONFIG_HOME}/pipx/pipx.lock"
 

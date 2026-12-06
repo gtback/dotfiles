@@ -9,6 +9,7 @@
 #   eval $(load-b2-token.sh)
 
 set -euo pipefail
+IFS=$'\n\t'
 
 SECRET_NAME="Backblaze (OTS)"
 

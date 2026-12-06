@@ -11,6 +11,7 @@
 # Usage: code.dump-extensions
 
 set -euo pipefail
+IFS=$'\n\t'
 
 # shellcheck source=../sh/code.sh
 source "${XDG_CONFIG_HOME}/sh/code.sh"

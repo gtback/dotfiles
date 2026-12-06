@@ -7,6 +7,7 @@
 # in the Brewfile. Intended as a follow-on after reviewing `brew.diff`.
 
 set -euo pipefail
+IFS=$'\n\t'
 
 extras=$(brew.diff 2>/dev/null | awk '/^Installed but not listed/{p=1; next} /^$/{p=0} p')
 

@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT
 
 set -euo pipefail
+IFS=$'\n\t'
 
 for var in "$@"; do
     curl -sLw "\\n" "https://www.gitignore.io/api/$var" \

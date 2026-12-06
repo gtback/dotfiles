@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 # SPDX-FileCopyrightText: 2023 Greg Back <git@gregback.net>
 # SPDX-License-Identifier: MIT
@@ -16,7 +16,8 @@
 # - The configuration of the virtualenv (contents of pyvenv.cfg)
 # - The list of packages in the virtualenv (with `pip freeze`)
 
-set -eu
+set -euo pipefail
+IFS=$'\n\t'
 
 VENV="${WORKON_HOME}/${1}"
 

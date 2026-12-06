@@ -10,6 +10,7 @@
 #    ssh.clear-host-keys SERVER1 [SERVER2...]
 
 set -euo pipefail
+IFS=$'\n\t'
 
 for name in "$@"; do
     ssh-keygen -R "${name}"
