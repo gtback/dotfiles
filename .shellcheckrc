@@ -1,1 +1,4 @@
 external-sources=true
+
+# Flag functions called in conditions, where `set -e` is silently disabled.
+enable=check-set-e-suppressed

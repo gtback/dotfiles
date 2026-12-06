@@ -207,7 +207,13 @@ query=${query% }
 selection_rows="$(rows "$mode" prune)"
 
 if [ -z "$selection_rows" ]; then
-    if [ "$mode" = open ] && [ -n "$(collect)" ]; then
+    # Run collect outside a condition: set -e is disabled inside a function
+    # called from an `if`.
+    any_sessions=""
+    if [ "$mode" = open ]; then
+        any_sessions="$(collect)"
+    fi
+    if [ -n "$any_sessions" ]; then
         echo "claude.resume: no open sessions (use --all to include done ones)" >&2
     else
         echo "claude.resume: no sessions found in $projects_dir" >&2
