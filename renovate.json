@@ -5,5 +5,12 @@
   ],
   "pre-commit": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "matchFileNames": ["mise/config.x86_64.toml"],
+      "matchPackageNames": ["delta"],
+      "enabled": false
+    }
+  ]
 }
