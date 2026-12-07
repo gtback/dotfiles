@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# SPDX-FileCopyrightText: Greg Back <git@gregback.net>
+# SPDX-FileCopyrightText: 2020-2026 Greg Back <git@gregback.net>
 # SPDX-License-Identifier: MIT
 
 # /bin/bash on macOS is old and doesn't support `-e` escape codes

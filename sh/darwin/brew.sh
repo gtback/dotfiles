@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2022-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # This is the output of `brew shellenv`, but doesn't assume that `brew` is
 # currently available on `$PATH`.
 export HOMEBREW_PREFIX="${LOCAL_HIERARCHY}"

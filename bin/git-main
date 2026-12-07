@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Switch to the remote HEAD branch (usually `main` or `master`). Git refuses,
 # leaving everything untouched, if uncommitted changes would be overwritten.
 

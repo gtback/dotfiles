@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2023-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 vscode_dir="${HOME}/dotfiles/VSCode"
 extensions_file="${vscode_dir}/extensions"
 

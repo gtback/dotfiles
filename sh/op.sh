@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2021-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Allow user to select from a list of items stored in 1Password, then copy that
 # item's password to the clipboard.
 function op.copy-password() {

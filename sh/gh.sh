@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2021-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Shell functions for the GitHub CLI (`gh`): https://cli.github.com/
 
 # Don't use GitHub Token environment variable, even if one is set.

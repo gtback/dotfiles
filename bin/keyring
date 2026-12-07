@@ -1,4 +1,8 @@
 #!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Minimal `keyring` CLI for pip's `keyring-provider = subprocess`.
 # Answers `keyring [--mode=creds --output=json] get <service> <user>` from the
 # 1Password item named by $KEYRING_OP_REF. Exits non-zero for any other command.

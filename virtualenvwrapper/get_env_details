@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# SPDX-FileCopyrightText: 2023 Greg Back <git@gregback.net>
+# SPDX-FileCopyrightText: 2023-2026 Greg Back <git@gregback.net>
 # SPDX-License-Identifier: MIT
 
 # This hook is run when the list of virtualenvs is printed so each name can include details.

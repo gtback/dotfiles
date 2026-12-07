@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2021-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 ### Git aliases
 alias ga='git add'
 alias gb='git branch'

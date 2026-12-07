@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2022-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Generate a "Co-authored-by" line for a git commit message.
 # From: https://hynek.me/til/easier-crediting-contributors-github/
 

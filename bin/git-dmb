@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Delete branches that have been merged into the remote HEAD branch (usually
 # `main` or `master`). Works from any branch; never deletes a branch that is
 # checked out in any worktree.

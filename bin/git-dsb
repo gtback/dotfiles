@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2017 Teddy Katz
+# SPDX-FileCopyrightText: 2021-2026 Greg Back <git@gregback.net>
+# SPDX-License-Identifier: MIT
+
 # Delete branches that have been squash-merged into the remote HEAD branch
 # (usually `main` or `master`).
 
