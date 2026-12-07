@@ -15,14 +15,16 @@ claude.settings-layers() {
         profiles=("$@")
     elif [[ -n "${CLAUDE_PROFILES:-}" ]]; then
         # Split CLAUDE_PROFILES on spaces and commas, drop empty tokens.
+        local words
+        words=$(printf '%s\n' "${CLAUDE_PROFILES}" | tr ', ' '\n') || return
         # shellcheck disable=SC2207
-        profiles=($(printf '%s\n' "${CLAUDE_PROFILES}" \
-            | tr ', ' '\n' \
-            | grep -v '^$'))
+        profiles=($(printf '%s\n' "$words"))
     fi
 
     local base="${claude_dir}/settings.json"
-    [[ -f "$base" ]] && echo "$base"
+    if [[ -f "$base" ]]; then
+        echo "$base"
+    fi
 
     for profile in ${profiles[@]+"${profiles[@]}"}; do
         local profile_file="${claude_dir}/settings.json.${profile}"
@@ -34,7 +36,9 @@ claude.settings-layers() {
     done
 
     local local_file="${claude_dir}/settings.json.local"
-    [[ -f "$local_file" ]] && echo "$local_file"
+    if [[ -f "$local_file" ]]; then
+        echo "$local_file"
+    fi
 }
 
 # List MCP server layer file paths in merge order. Outputs one path per line,

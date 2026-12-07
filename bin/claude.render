@@ -52,10 +52,13 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Collect layer files
+layer_list=$(claude.settings-layers "${extra_profiles[@]+"${extra_profiles[@]}"}")
 layers=()
 while IFS= read -r f; do
-    [[ -n "$f" ]] && layers+=("$f")
-done < <(claude.settings-layers "${extra_profiles[@]+"${extra_profiles[@]}"}")
+    if [[ -n "$f" ]]; then
+        layers+=("$f")
+    fi
+done <<<"$layer_list"
 
 if [[ ${#layers[@]} -eq 0 ]]; then
     echo "No settings layer files found." >&2
@@ -114,7 +117,7 @@ fi
 
 mkdir -p "$SNAPSHOT_DIR"
 
-if [[ -f "$DEST" ]] && [[ "$(jq -S . "$DEST")" == "$merged" ]]; then
+if [[ -f "$DEST" ]] && [[ "$live" == "$merged" ]]; then
     echo "Already up to date."
     exit 0
 fi

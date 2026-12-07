@@ -36,6 +36,10 @@ git for-each-ref refs/heads/ "--format=%(refname:short)" \
         fi
         mergeBase=$(git merge-base "$head_ref" "$branch" 2>/dev/null) || continue
         echo "Checking ${branch}"
-        [[ $(git cherry "$head_ref" "$(git commit-tree "$(git rev-parse "$branch"^\{tree\})" -p "$mergeBase" -m _)") == "-"* ]] \
-            && git branch -D "$branch"
+        tree=$(git rev-parse "$branch^{tree}")
+        squashed=$(git commit-tree "$tree" -p "$mergeBase" -m _)
+        cherry=$(git cherry "$head_ref" "$squashed")
+        if [[ "$cherry" == "-"* ]]; then
+            git branch -D "$branch"
+        fi
     done

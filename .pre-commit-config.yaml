@@ -18,6 +18,13 @@ repos:
     - id: shellcheck
       # shellcheck doesn't support ZSH
       exclude: "zsh/.zshrc"
+    # Only for scripts that run under `set -e`; in sourced files a masked
+    # return value changes nothing.
+    - id: shellcheck
+      alias: shellcheck-masked-returns
+      name: shellcheck masked returns (executable scripts)
+      args: [--enable=check-extra-masked-returns, --include=SC2312]
+      types: [shell, executable]
 # Using this mirror lets us use mypyc-compiled black, which is about 2x faster
 - repo: https://github.com/psf/black-pre-commit-mirror
   rev: 26.12.0

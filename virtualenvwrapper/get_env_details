@@ -23,10 +23,18 @@ VENV="${WORKON_HOME}/${1}"
 
 project_file="${VENV}/${VIRTUALENVWRAPPER_PROJECT_FILENAME}"
 
+project=""
+if [ -s "${project_file}" ]; then
+    project=$(cat "${project_file}")
+fi
+# Details are best-effort: a failed stat leaves the field blank.
+created=$(stat -f "%SB" -t "%F %T %Z" "${VENV}" || true)
+modified=$(stat -f "%Sm" -t "%F %T %Z" "${VENV}"/lib/python*/site-packages || true)
+
 echo "Path:      ${VENV}"
-echo "Project:   $([ -s "${project_file}" ] && cat "${project_file}")"
-echo "Created:   $(stat -f "%SB" -t "%F %T %Z" "${VENV}")"
-echo "Modified:  $(stat -f "%Sm" -t "%F %T %Z" "${VENV}"/lib/python*/site-packages)"
+echo "Project:   ${project}"
+echo "Created:   ${created}"
+echo "Modified:  ${modified}"
 printf -- "--- Config ---\n"
 cat "${VENV}/pyvenv.cfg"
 printf -- "--- Packages ---\n"

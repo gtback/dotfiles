@@ -9,4 +9,5 @@ IFS=$'\n\t'
 # This is a shim that can be called from gpg-agent.conf, to account for the fact
 # that Homebrew installs to different directories on x64_86 vs arm64
 
-exec "$(brew --prefix)/bin/pinentry-mac" "$@"
+brew_prefix=$(brew --prefix)
+exec "$brew_prefix/bin/pinentry-mac" "$@"

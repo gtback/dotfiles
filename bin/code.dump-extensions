@@ -18,9 +18,11 @@ source "${XDG_CONFIG_HOME}/sh/code.sh"
 
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
+installed=$(code --list-extensions | sort)
+listed=$(code.read-extension-files "${vscode_dir}"/extensions.* | sort -u)
 comm -23 \
-    <(code --list-extensions | sort) \
-    <(code.read-extension-files "${vscode_dir}"/extensions.* | sort -u) \
+    <(printf '%s\n' "$installed") \
+    <(printf '%s\n' "$listed") \
     >"$tmp"
 if cmp -s "$tmp" "$extensions_file"; then
     echo "extensions: no changes"

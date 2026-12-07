@@ -31,7 +31,8 @@ GPGVE_PYTHON=${GPGVE_PYTHON:-python3}
 GPGVE_EXPIRATION_SCRIPT=${GPGVE_EXPIRATION_SCRIPT:-gpg-expiration.py}
 GPGVE_DAYS=${GPGVE_DAYS:-0}
 
-gnupg_tmp=$(mktemp -d -t gnupg_"$(date +%Y%m%d%H%M)"_XXX)
+timestamp=$(date +%Y%m%d%H%M)
+gnupg_tmp=$(mktemp -d -t gnupg_"${timestamp}"_XXX)
 trap 'rm -rf "${gnupg_tmp}"' EXIT
 export GNUPGHOME="${gnupg_tmp}"
 

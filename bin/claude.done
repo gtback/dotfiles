@@ -27,5 +27,6 @@ if ! [[ "$id" =~ ^[0-9a-fA-F-]{36}$ ]]; then
 fi
 
 mkdir -p "$(dirname "$done_file")"
-printf '%s\t%s\n' "$id" "$(date +%s)" >>"$done_file"
+now=$(date +%s)
+printf '%s\t%s\n' "$id" "$now" >>"$done_file"
 echo "claude.done: marked $id done"

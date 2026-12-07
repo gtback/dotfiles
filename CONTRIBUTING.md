@@ -21,6 +21,7 @@ comma-separated; use `global` or `all` only for genuinely tree-wide changes.
 These run automatically on every commit — write code that passes them:
 
 - `shellcheck` — all shell scripts
+- `shellcheck` masked returns (SC2312), executable scripts only
 - `shell-strict-mode` — executable shell scripts must start with
   `set -euo pipefail` and `IFS=$'\n\t'` (see [Strict mode](#strict-mode))
 - `shfmt -i 4 -bn` — 4-space indent; binary operators (`|`, `&&`, `||`) begin
@@ -120,6 +121,9 @@ Consequences to write for:
   IFS whitespace, so consecutive tabs collapse.
 - `cmd && other` as the last command of a function (or script) returns 1 when
   `cmd` fails, which `set -e` treats as an error. Use `if`.
+- A failing `$(cmd)` inside an argument, test or heredoc, and any failure
+  inside `<(cmd)`, is ignored. Assign to a variable first; use `|| true`
+  inside `$(…)` where failure is fine.
 - A `grep` in a pipeline exits 1 on no match; guard with `|| true` where "no
   match" is fine.
 

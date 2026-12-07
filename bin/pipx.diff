@@ -11,9 +11,11 @@ PIPX_LOCK_FILE="${XDG_CONFIG_HOME}/pipx/pipx.lock"
 # Include both the default lock file, and a `.local` file if it exists
 cat "${PIPX_LOCK_FILE}"* | sort -u >/tmp/pipx.lock.combined
 
+installed=$(pipx.freeze)
+
 echo "Installed but not listed in .pipx.lock:"
-comm -23 <(pipx.freeze) /tmp/pipx.lock.combined
+comm -23 <(printf '%s\n' "$installed") /tmp/pipx.lock.combined
 
 echo
 echo "In .pipx.lock but not installed:"
-comm -13 <(pipx.freeze) /tmp/pipx.lock.combined
+comm -13 <(printf '%s\n' "$installed") /tmp/pipx.lock.combined

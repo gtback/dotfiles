@@ -14,10 +14,15 @@
 # out network addresses and anything that changes day to day (uptime, free
 # space, versions of installed packages).
 
+# This is a best-effort report: a failed lookup inside an argument should leave
+# that field as n/a, not stop the script.
+# shellcheck disable=SC2312
+
 set -euo pipefail
 IFS=$'\n\t'
 
-if [ "$(uname -s)" != "Darwin" ]; then
+os=$(uname -s)
+if [ "$os" != "Darwin" ]; then
     echo "mac.info: macOS only" >&2
     exit 1
 fi

@@ -16,9 +16,11 @@ IFS=$'\n\t'
 #   gpg --decrypt < ~/tmp/msg.txt
 gpg --keyserver hkps://keys.mailvelope.com --send-key "${KEYID}"
 
+armored_key=$(gpg --export --armor "${KEYID}")
+
 # https://datatracker.ietf.org/doc/html/draft-gallagher-openpgp-hkp#name-submitting-keys-to-a-keyser
-curl -XPOST --data-urlencode "keytext=$(gpg --export --armor "${KEYID}")" https://keyserver.ubuntu.com/pks/add
-curl -XPOST --data-urlencode "keytext=$(gpg --export --armor "${KEYID}")" https://pgpkeys.eu/pks/add
+curl -XPOST --data-urlencode "keytext=${armored_key}" https://keyserver.ubuntu.com/pks/add
+curl -XPOST --data-urlencode "keytext=${armored_key}" https://pgpkeys.eu/pks/add
 
 # This requires a manual verification step; look at the output
 gpg --export "${KEYID}" | curl -T - https://keys.openpgp.org

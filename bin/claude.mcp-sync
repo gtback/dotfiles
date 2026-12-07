@@ -50,10 +50,13 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Collect MCP layer files
+layer_list=$(claude.mcp-layers)
 layers=()
 while IFS= read -r f; do
-    [[ -n "$f" ]] && layers+=("$f")
-done < <(claude.mcp-layers)
+    if [[ -n "$f" ]]; then
+        layers+=("$f")
+    fi
+done <<<"$layer_list"
 
 if [[ ${#layers[@]} -eq 0 ]]; then
     echo "No MCP layer files found." >&2
@@ -66,7 +69,9 @@ current=$(jq -S '.mcpServers // {}' "$CLAUDE_STATE")
 changed=false
 
 # Servers to add or update
+desired_names=$(jq -r 'keys[]' <<<"$desired")
 while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
     desired_json=$(echo "$desired" | jq -S --arg n "$name" '.[$n]')
     current_json=$(echo "$current" | jq -S --arg n "$name" '.[$n]')
 
@@ -88,10 +93,12 @@ while IFS= read -r name; do
         claude mcp remove -s user "$name" 2>/dev/null || true
         claude mcp add-json -s user "$name" "$desired_json"
     fi
-done < <(echo "$desired" | jq -r 'keys[]')
+done <<<"$desired_names"
 
 # Servers in current but not in desired
+current_names=$(jq -r 'keys[]' <<<"$current")
 while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
     if echo "$desired" | jq -e --arg n "$name" '.[$n]' >/dev/null 2>&1; then
         continue
     fi
@@ -99,11 +106,13 @@ while IFS= read -r name; do
     changed=true
     if [[ "$prune" == true ]]; then
         echo "Remove: $name (--prune)"
-        [[ "$check" == false ]] && claude mcp remove -s user "$name"
+        if [[ "$check" == false ]]; then
+            claude mcp remove -s user "$name"
+        fi
     else
         echo "Not in desired (skipping): $name — use --prune to remove"
     fi
-done < <(echo "$current" | jq -r 'keys[]')
+done <<<"$current_names"
 
 if [[ "$changed" == false ]]; then
     echo "Already in sync."

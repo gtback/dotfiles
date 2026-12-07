@@ -31,8 +31,9 @@ brew outdated
 
 confirm "Upgrade the outdated formulae and casks above?" brew upgrade
 
+brewfile=$(brew.compile "${XDG_CONFIG_HOME}/brewfile/Brewfile")
 confirm "Install and upgrade everything in the compiled Brewfile?" \
-    brew bundle install --file <(brew.compile "${XDG_CONFIG_HOME}/brewfile/Brewfile")
+    brew bundle install --file <(printf '%s\n' "$brewfile")
 
 brew cleanup -sn
 confirm "Remove the files listed above?" brew cleanup

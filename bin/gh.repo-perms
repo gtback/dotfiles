@@ -12,8 +12,10 @@ IFS=$'\n\t'
 function print-if-any() {
     type=$1
     role=$2
-    who=$3
+    json=$3
+    filter=$4
 
+    who=$(jq -r ".[] | $filter" <<<"$json")
     if [[ -n "$who" ]]; then
         printf '== %s Role: %s ==\n%s\n\n' "$type" "$role" "$who"
     fi
@@ -25,11 +27,11 @@ function team-permissions() {
 
     fields=".name"
 
-    print-if-any "Team" "Admin" "$(echo "$teams" | jq -r ".[] | select( .permissions.admin ) | $fields")"
-    print-if-any "Team" "Maintain" "$(echo "$teams" | jq -r ".[] | select( .permissions.maintain) | select(.permissions.admin | not ) | $fields")"
-    print-if-any "Team" "Write" "$(echo "$teams" | jq -r ".[] | select( .permissions.push) | select(.permissions.maintain | not ) | $fields")"
-    print-if-any "Team" "Triage" "$(echo "$teams" | jq -r ".[] | select( .permissions.triage) | select(.permissions.push | not ) | $fields")"
-    print-if-any "Team" "Read" "$(echo "$teams" | jq -r ".[] | select( .permissions.pull) | select(.permissions.triage | not ) | $fields")"
+    print-if-any "Team" "Admin" "$teams" "select( .permissions.admin ) | $fields"
+    print-if-any "Team" "Maintain" "$teams" "select( .permissions.maintain) | select(.permissions.admin | not ) | $fields"
+    print-if-any "Team" "Write" "$teams" "select( .permissions.push) | select(.permissions.maintain | not ) | $fields"
+    print-if-any "Team" "Triage" "$teams" "select( .permissions.triage) | select(.permissions.push | not ) | $fields"
+    print-if-any "Team" "Read" "$teams" "select( .permissions.pull) | select(.permissions.triage | not ) | $fields"
 }
 
 function user-permissions() {
@@ -38,11 +40,11 @@ function user-permissions() {
 
     fields=".login"
 
-    print-if-any "User" "Admin" "$(echo "$users" | jq -r ".[] | select( .permissions.admin ) | $fields")"
-    print-if-any "User" "Maintain" "$(echo "$users" | jq -r ".[] | select( .permissions.maintain) | select(.permissions.admin | not ) | $fields")"
-    print-if-any "User" "Write" "$(echo "$users" | jq -r ".[] | select( .permissions.push) | select(.permissions.maintain | not ) | $fields")"
-    print-if-any "User" "Triage" "$(echo "$users" | jq -r ".[] | select( .permissions.triage) | select(.permissions.push | not ) | $fields")"
-    print-if-any "User" "Read" "$(echo "$users" | jq -r ".[] | select( .permissions.pull) | select(.permissions.triage | not ) | $fields")"
+    print-if-any "User" "Admin" "$users" "select( .permissions.admin ) | $fields"
+    print-if-any "User" "Maintain" "$users" "select( .permissions.maintain) | select(.permissions.admin | not ) | $fields"
+    print-if-any "User" "Write" "$users" "select( .permissions.push) | select(.permissions.maintain | not ) | $fields"
+    print-if-any "User" "Triage" "$users" "select( .permissions.triage) | select(.permissions.push | not ) | $fields"
+    print-if-any "User" "Read" "$users" "select( .permissions.pull) | select(.permissions.triage | not ) | $fields"
 }
 
 team-permissions "$1"

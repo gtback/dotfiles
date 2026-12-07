@@ -20,7 +20,9 @@ source "${XDG_CONFIG_HOME}/sh/op.sh"
 
 SECRET_NAME=${SECRET_NAME:?set SECRET_NAME to the 1Password item name}
 
+token=$(op.get-credential "${SECRET_NAME}")
+
 cat <<EOF
-export GITHUB_TOKEN=$(op.get-credential "${SECRET_NAME}")
+export GITHUB_TOKEN=${token}
 EOF
 echo >&2 "Loading GitHub token '${SECRET_NAME}'"

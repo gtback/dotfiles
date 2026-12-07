@@ -13,7 +13,9 @@ IFS=$'\n\t'
 
 SECRET_NAME=${1:-"Okta API Token"}
 
+token=$(op item get "${SECRET_NAME}" --reveal --fields password)
+
 cat <<EOF
-export OKTA_API_TOKEN=$(op item get "${SECRET_NAME}" --reveal --fields password)
+export OKTA_API_TOKEN=${token}
 EOF
 echo >&2 "Loading '${SECRET_NAME}'"

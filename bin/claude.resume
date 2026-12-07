@@ -140,8 +140,10 @@ vscode_archived() {
 # "all" keeps them with a "[done]"/"[archived]" title prefix. If $2 is a file
 # name, the still-relevant done entries are written there (pruning).
 filter_rows() {
+    local archived
+    archived=$(vscode_archived)
     awk -F'\t' -v OFS='\t' -v mode="$1" -v out="${2:-}" -v grace="$reopen_grace" \
-        -v donefile="$done_file" -v vs="$(vscode_archived)" '
+        -v donefile="$done_file" -v vs="$archived" '
         BEGIN {
             while ((getline line < donefile) > 0) {
                 split(line, a, "\t"); if (a[1] != "") d[a[1]] = a[2]
@@ -226,13 +228,21 @@ if [ "$list" -eq 1 ]; then
     exit 0
 fi
 
-self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
+self_dir=$(dirname "$0")
+self_dir=$(cd "$self_dir" && pwd)
+self_name=$(basename "$0")
+self="$self_dir/$self_name"
 printf -v self_q '%q' "$self"
+
+prompt='resume> '
+if [ "$mode" = all ]; then
+    prompt='all> '
+fi
 
 selection="$(printf '%s\n' "$selection_rows" \
     | fzf --delimiter=$'\t' --with-nth=1,2,3 --tabstop=2 --exact --no-sort \
         --bind 'ctrl-s:toggle-sort' \
-        --prompt="$([ "$mode" = all ] && echo 'all> ' || echo 'resume> ')" --query="$query" \
+        --prompt="$prompt" --query="$query" \
         --bind "ctrl-l:reload($self_q --_rows all)+change-prompt(all> )" \
         --bind "ctrl-o:reload($self_q --_rows open)+change-prompt(resume> )" \
         --preview='echo {4}; echo {5}' --preview-window=down:2:wrap)" || exit 0

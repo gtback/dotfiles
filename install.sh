@@ -188,7 +188,8 @@ symlink macos/com.local.KeyRemapping.plist "$launch_agents/com.local.KeyRemappin
 
 # On Apple Silicon, Homebrew installs into /opt/homebrew rather than /usr/local.
 # https://docs.brew.sh/Installation
-if [ "$(arch)" == "arm64" ]; then
+machine_arch=$(arch)
+if [ "$machine_arch" == "arm64" ]; then
     export LOCAL_HIERARCHY="/opt/homebrew"
 fi
 languagetool_etc="${LOCAL_HIERARCHY}/etc/languagetool"
