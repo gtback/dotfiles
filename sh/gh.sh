@@ -11,19 +11,21 @@ alias gh="GITHUB_TOKEN= gh"
 # - org_name (defaults to $GITHUB_ORG if not provided)
 function gh.members() {
     # TODO: allow passing `org/team` as a single argument
-    team=$1
-    org=${2:-$GITHUB_ORG}
-    gh api -XGET "orgs/${org}/teams/${team}/members" \
-        -Fper-page=100 --paginate --cache 1h \
-        | jq -r '.[].login' | sort
+    local team=$1
+    local org=${2:-$GITHUB_ORG}
+    local response logins
+    response=$(gh api -XGET "orgs/${org}/teams/${team}/members" \
+        -Fper-page=100 --paginate --cache 1h) || return
+    logins=$(jq -r '.[].login' <<<"$response") || return
+    sort <<<"$logins"
 }
 
 # Use fzf to select one or more members of a GitHub team and join them with commas
 function gh.select-members() {
-    gh.members "$@" \
-        | fzf --multi \
-        | awk 'ORS=","' \
-        | sed 's/,$//'
+    local members selected
+    members=$(gh.members "$@") || return
+    selected=$(fzf --multi <<<"$members") || return
+    paste -sd, - <<<"$selected"
 }
 
 function gh.require-org() {
@@ -45,12 +47,15 @@ function gh.is-org-member() {
     fi
 
     local out code
-    out=$(gh api -i "orgs/${org}/members/${login}" 2>&1)
+    # gh exits non-zero for a 404; the status code is parsed below.
+    out=$(gh api -i "orgs/${org}/members/${login}" 2>&1) || true
     # Parse status code from response header (HTTP/x.x NNN) or gh error message (HTTP NNN)
-    code=$(printf '%s\n' "$out" | grep -m1 -oE '^HTTP/[0-9.]+ [0-9]{3}' | awk '{print $2}')
+    code=$(sed -nE 's/^HTTP\/[0-9.]+ ([0-9]{3}).*/\1/p' <<<"$out") || return
     if [[ -z "$code" ]]; then
-        code=$(printf '%s\n' "$out" | grep -oE '\(HTTP [0-9]{3}\)' | head -1 | grep -oE '[0-9]{3}')
+        code=$(sed -nE 's/.*\(HTTP ([0-9]{3})\).*/\1/p' <<<"$out") || return
     fi
+
+    code=${code%%$'\n'*} # first match only
 
     case "$code" in
     204) echo "Yes" ;;
@@ -79,20 +84,26 @@ function gh.copy-token() {
 }
 
 function gh.rate-limit() {
-    token=${1:-$GITHUB_TOKEN}
-    http https://api.github.com/rate_limit Authorization:"token ${token}" | jq ".rate | {limit, used, remaining, reset: (.reset | todate) }"
+    local token=${1:-$GITHUB_TOKEN}
+    local response
+    response=$(http https://api.github.com/rate_limit Authorization:"token ${token}") || return
+    jq ".rate | {limit, used, remaining, reset: (.reset | todate) }" <<<"$response"
 }
 
 function gh.get-repo-id() {
     # TODO: allow passing the repo with or without the owner (user/org) prefix and determine it from $GITHUB_ORG or $GITHUB_USER
-    gh api "/repos/$1" | jq -r '.id'
+    local response
+    response=$(gh api "/repos/$1") || return
+    jq -r '.id' <<<"$response"
 }
 
 # Export $GITHUB_TOKEN into this shell from 1Password.
 # Requires SECRET_NAME (1Password item name), e.g.:
 #   SECRET_NAME="<item name>" gh.load-token
 function gh.load-token() {
-    eval "$(load-gh-token.sh)"
+    local exports
+    exports=$(load-gh-token.sh) || return
+    eval "$exports"
 }
 
 # Check if GitHub is down
@@ -104,20 +115,31 @@ function gh.down() {
 # The argument is a regular expression used to find the app name. It doesn't need to be an exact match as long as it's unique.
 # Requires a GitHub personal access token with `admin:org` permissions.
 function gh.get-installation-id() {
-    app=${1:-renovate}
-    gh api "/orgs/${GITHUB_ORG}/installations?per_page=100" | jq -r '.installations[] | [.id, .app_slug] | @tsv' | rg "$app" | head -1 | awk -F '\t' '{print $1}'
+    local app=${1:-renovate}
+    local response rows matches
+    response=$(gh api "/orgs/${GITHUB_ORG}/installations?per_page=100") || return
+    rows=$(jq -r '.installations[] | [.id, .app_slug] | @tsv' <<<"$response") || return
+    matches=$(rg "$app" <<<"$rows") || return
+    awk -F '\t' 'NR == 1 { print $1 }' <<<"$matches"
 }
 
 # Find all the repos that a particular GitHub App is enabled on.
 # The argument is a regular expression used to find the app name. It doesn't need to be an exact match as long as it's unique.
 # Requires a GitHub personal access token with `admin:org` permissions.
 function gh.app-repos() {
-    install_id=$(gh.get-installation-id "$1")
-    gh api "/user/installations/${install_id}/repositories?per_page=100" | jq -r '.repositories[].name'
+    local install_id response
+    install_id=$(gh.get-installation-id "$1") || return
+    response=$(gh api "/user/installations/${install_id}/repositories?per_page=100") || return
+    jq -r '.repositories[].name' <<<"$response"
 }
 
 function gh.open() {
-    open "https://github.$(git config remote.origin.url | cut -f2 -d. | tr ':' /)/blob/$(
-        git rev-parse --abbrev-ref HEAD
-    )/$(git ls-files --full-name "$1")"
+    # Not named `path`, which is tied to $PATH in zsh.
+    local url domain branch repo_path
+    url=$(git config remote.origin.url) || return
+    domain=$(cut -f2 -d. <<<"$url") || return
+    domain=$(tr ':' / <<<"$domain") || return
+    branch=$(git rev-parse --abbrev-ref HEAD) || return
+    repo_path=$(git ls-files --full-name "$1") || return
+    open "https://github.${domain}/blob/${branch}/${repo_path}"
 }

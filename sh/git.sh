@@ -37,7 +37,10 @@ function gum() {
 
     git fetch --prune origin || return 1
 
-    if [ "$(git symbolic-ref --short HEAD 2>/dev/null)" = "$head" ]; then
+    local current
+    # Empty on a detached HEAD.
+    current=$(git symbolic-ref --short HEAD 2>/dev/null) || current=""
+    if [ "$current" = "$head" ]; then
         git merge --ff-only "origin/$head"
     else
         # Fast-forwards the local branch without checking it out
@@ -82,8 +85,10 @@ function git.remote-head() {
 # Reuse existing commit message (in the case of a failed GPG signature, etc.)
 # https://unix.stackexchange.com/a/590225
 function git.recommit() {
-    local commit_msg_file
-    commit_msg_file="$(git rev-parse --git-dir)/COMMIT_EDITMSG"
-    printf "Reusing commit message:\n---\n%s\n---\n" "$(grep -v "^#" "$commit_msg_file")"
+    local git_dir commit_msg_file message
+    git_dir=$(git rev-parse --git-dir) || return
+    commit_msg_file="${git_dir}/COMMIT_EDITMSG"
+    message=$(grep -v "^#" "$commit_msg_file") || return
+    printf "Reusing commit message:\n---\n%s\n---\n" "$message"
     git commit -F "$commit_msg_file" --cleanup=strip "$@"
 }

@@ -36,6 +36,7 @@ brew.find-all-brewfiles() {
 brew.find-brewfiles() {
     # - Remove all files listed in the BREWFILE_IGNORE variable (typically used for
     #   files for other hostnames)
-    brew.find-all-brewfiles \
-        | grep -E -v "${BREWFILE_IGNORE:-xxxxxx}"
+    local brewfiles
+    brewfiles=$(brew.find-all-brewfiles) || return
+    printf '%s\n' "$brewfiles" | grep -E -v "${BREWFILE_IGNORE:-xxxxxx}"
 }

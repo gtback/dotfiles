@@ -21,7 +21,8 @@ comma-separated; use `global` or `all` only for genuinely tree-wide changes.
 These run automatically on every commit — write code that passes them:
 
 - `shellcheck` — all shell scripts
-- `shellcheck` masked returns (SC2312), executable scripts only
+- `shellcheck` masked returns (SC2312), executable scripts and the `sh/`
+  libraries they source (listed in `.pre-commit-config.yaml`)
 - `shell-strict-mode` — executable shell scripts must start with
   `set -euo pipefail` and `IFS=$'\n\t'` (see [Strict mode](#strict-mode))
 - `shfmt -i 4 -bn` — 4-space indent; binary operators (`|`, `&&`, `||`) begin
@@ -124,6 +125,8 @@ Consequences to write for:
 - A failing `$(cmd)` inside an argument, test or heredoc, and any failure
   inside `<(cmd)`, is ignored. Assign to a variable first; use `|| true`
   inside `$(…)` where failure is fine.
+- In a sourced library, write `x=$(cmd) || return`: an interactive shell has
+  no `set -e`. Don't use `exit`, and check changes under both zsh and bash.
 - A `grep` in a pipeline exits 1 on no match; guard with `|| true` where "no
   match" is fine.
 
