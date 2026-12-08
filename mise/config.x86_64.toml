@@ -6,7 +6,7 @@
 
 [tools]
 bat = "latest"
-delta = "0.18.2" # last release with an x86_64-apple-darwin binary
+delta = "0.23.0" # last release with an x86_64-apple-darwin binary
 direnv = "latest"
 dust = "latest"
 eza = "latest"
