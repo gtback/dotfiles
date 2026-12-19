@@ -9,7 +9,7 @@
   "packageRules": [
     {
       "matchFileNames": ["mise/config.x86_64.toml"],
-      "matchPackageNames": ["delta"],
+      "matchDepNames": ["delta"],
       "enabled": false
     }
   ]
